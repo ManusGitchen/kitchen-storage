@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Node",
+    "jsx": "preserve",
+    "strict": true,
+    "allowJs": false,
+    "skipLibCheck": true,
+    "types": ["vitest", "node"],
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true
+  },
+  "vueCompilerOptions": {
+    "globalTypesPath": "./types/vue-global.d.ts",
+    "strictTemplates": true
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.vue",
+    "types/**/*.d.ts",
+    ".nuxt/**/*.d.ts"
+  ],
+  "exclude": ["node_modules", "dist"]
+}
