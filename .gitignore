@@ -1,5 +1,9 @@
 node_modules
+.nuxt
+.output
 .nitro
 .dist
 .data
 .env
+data
+*.log
