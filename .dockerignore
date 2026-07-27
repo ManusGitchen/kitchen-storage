@@ -1,5 +1,14 @@
+.git
+.gitignore
 node_modules
+.nuxt
+.output
+data
+test
+.claude
+.vscode
 .dockerignore
 Dockerfile
+docker-compose.yml
 *.log
 *.sqlite-journal

@@ -1,0 +1,15 @@
+services:
+  kitchen-storage:
+    build: .
+    container_name: kitchen-storage
+    restart: unless-stopped
+    ports:
+      # Host-Port 8090 ist auf der internen Syno frei (9000 = Tandoor, 9560 = Minecraft)
+      - "8090:3000"
+    environment:
+      - NODE_ENV=production
+      - KITCHEN_STORAGE_MODE=sqlite
+      - KITCHEN_STORAGE_DB_PATH=/app/data/kitchen-storage.db
+    volumes:
+      # Persistente SQLite-Datei ausserhalb des Containers
+      - ./data:/app/data

@@ -1,5 +1,11 @@
-import { join } from 'path'
+import { join, dirname } from 'path'
 import { existsSync, mkdirSync } from 'fs'
+import { createRequire } from 'module'
+
+// Nitro baut den Server als ESM-Bundle, dort existiert kein globales require().
+// createRequire stellt es explizit bereit, damit das native Modul auch im
+// Produktions-Build geladen werden kann.
+const nodeRequire = createRequire(import.meta.url)
 
 let db: any | null = null
 let inMemoryMode = false
@@ -20,8 +26,7 @@ export function getDb() {
     return null
   }
   try {
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
-    const Database = require('better-sqlite3')
+    const Database = nodeRequire('better-sqlite3')
     const dbPath = resolveDbPath()
     db = new Database(dbPath)
     initialize(db)
@@ -35,7 +40,12 @@ export function getDb() {
 
 function resolveDbPath() {
   const custom = process.env.KITCHEN_STORAGE_DB_PATH
-  if (custom) return custom
+  if (custom) {
+    // Zielordner anlegen, falls er (z.B. bei frischem Docker-Volume) fehlt
+    const customDir = dirname(custom)
+    if (!existsSync(customDir)) mkdirSync(customDir, { recursive: true })
+    return custom
+  }
   const dataDir = join(process.cwd(), 'data')
   if (!existsSync(dataDir)) mkdirSync(dataDir)
   return join(dataDir, 'kitchen-storage.db')
